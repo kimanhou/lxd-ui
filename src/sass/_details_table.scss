@@ -25,7 +25,17 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 
     @include large {
-      grid-template-columns: 8.5rem minmax(0, 1fr);
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+
+    .label {
+      color: $colors--theme--text-muted;
+      font-weight: normal;
+
+      @include large {
+        color: $colors--theme--text-default;
+        font-weight: 700;
+      }
     }
   }
 

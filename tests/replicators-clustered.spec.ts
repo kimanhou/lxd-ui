@@ -68,18 +68,39 @@ test("Replicator", async ({ page }, testInfo) => {
     name: "Latest successful run",
   });
   await expect(latestRun).toBeVisible();
-  await expect(latestRun.getByRole("term")).toHaveText([
-    "Completed",
-    "Recovery point",
-  ]);
-  await expect(latestRun.getByRole("definition")).toHaveText([
-    /\d{4}/,
-    /\d{4}/,
-  ]);
   await expect(latestRun.getByText("Completed", { exact: true })).toHaveCount(
     2,
   );
-  await expect(latestRun.getByText(/^Started .*\d{4}/)).toBeVisible();
+  const viewport =
+    page.viewportSize() ??
+    (await page.evaluate(() => ({
+      width: window.innerWidth,
+      height: window.innerHeight,
+    })));
+  const startedTerm = latestRun
+    .getByRole("term", { includeHidden: true })
+    .filter({ hasText: /^Started$/ });
+  const startedRow = startedTerm.locator("..");
+  const headerStarted = latestRun.getByRole("heading").getByText(/^Started /);
+  try {
+    for (const width of [1090, 1089]) {
+      await page.setViewportSize({ width, height: viewport.height });
+      const narrow = width < 1090;
+      await expect(latestRun.getByRole("term")).toHaveText(
+        narrow
+          ? ["Started", "Completed", "Recovery point"]
+          : ["Completed", "Recovery point"],
+      );
+      await expect(latestRun.getByRole("definition")).toHaveText(
+        narrow ? [/\d{4}/, /\d{4}/, /\d{4}/] : [/\d{4}/, /\d{4}/],
+      );
+      await expect(startedRow).toBeVisible({ visible: narrow });
+      await expect(headerStarted).toBeVisible({ visible: !narrow });
+      await expect(headerStarted).toHaveText(/^Started .*\d{4}/);
+    }
+  } finally {
+    await page.setViewportSize(viewport);
+  }
 
   // Verify instance was copied to the standby remote cluster.
   const remoteVm = getRemoteClusterVm();

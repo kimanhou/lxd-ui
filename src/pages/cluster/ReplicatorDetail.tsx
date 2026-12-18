@@ -56,7 +56,7 @@ const ReplicatorDetail: FC = () => {
         <NotificationRow />
         <Row className="replicator-detail">
           <ReplicatorGeneralSection replicator={replicator} />
-          <h5>Runs</h5>
+          <h2 className="replicator-detail-section-heading">Runs</h2>
           <div className="replicator-runs">
             <ReplicatorLatestSuccessfulRun replicator={replicator} />
           </div>

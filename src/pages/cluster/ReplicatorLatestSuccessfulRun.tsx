@@ -1,9 +1,6 @@
 import { useId, type FC } from "react";
-import { Chip } from "@canonical/react-components";
 import DetailsList from "components/DetailsList";
-import { detailsListBreakpoint } from "components/DetailsTable";
 import ExplanationTooltip from "components/ExplanationTooltip";
-import { useIsScreenBelow } from "context/useIsScreenBelow";
 import ReplicatorRunHeader from "pages/cluster/ReplicatorRunHeader";
 import type { LxdReplicator } from "types/replicator";
 import { isoTimeToString } from "util/helpers";
@@ -14,9 +11,7 @@ interface Props {
 }
 
 const ReplicatorLatestSuccessfulRun: FC<Props> = ({ replicator }) => {
-  const titleId = useId();
-  // narrow screens show "Started" as a row, like the general section above
-  const isListView = useIsScreenBelow(detailsListBreakpoint);
+  const headingTextId = useId();
   const completedAt = isoTimeToString(replicator.last_success_at ?? "");
 
   if (!completedAt) {
@@ -36,27 +31,26 @@ const ReplicatorLatestSuccessfulRun: FC<Props> = ({ replicator }) => {
   );
 
   return (
-    <section className="replicator-run" aria-labelledby={titleId}>
-      <h5 className="replicator-run-heading">
-        <ReplicatorRunHeader
-          title="Latest successful run"
-          titleId={titleId}
-          status={
-            <Chip
-              value="Completed"
-              appearance="positive"
-              isDense
-              isReadOnly
-              className="u-no-margin--bottom"
-            />
-          }
-          startedAt={isListView ? undefined : startedAt}
-        />
-      </h5>
+    <section className="replicator-run" aria-labelledby={headingTextId}>
+      <ReplicatorRunHeader
+        headingText="Latest successful run"
+        headingTextId={headingTextId}
+        status="Completed"
+        startedAt={startedAt}
+      />
       <DetailsList
         caption="Latest successful run"
         className="replicator-run-list u-no-margin--bottom"
         details={[
+          ...(startedAt
+            ? [
+                {
+                  label: "Started",
+                  value: startedAt,
+                  className: "u-hide--large",
+                },
+              ]
+            : []),
           { label: "Completed", value: completedAt },
           {
             id: "recovery-point",
@@ -67,9 +61,6 @@ const ReplicatorLatestSuccessfulRun: FC<Props> = ({ replicator }) => {
             ),
             value: recoveryPoint || "-",
           },
-          ...(isListView && startedAt
-            ? [{ label: "Started", value: startedAt }]
-            : []),
         ]}
       />
     </section>

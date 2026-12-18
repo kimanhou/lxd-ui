@@ -21,10 +21,6 @@
 }
 
 .replicator-detail {
-  .replicator-run-list {
-    margin-top: $spv--small;
-  }
-
   .replicator-sync {
     th {
       width: 33%;
@@ -57,41 +53,37 @@
     }
   }
 
-  // Pragma h5 style, remove after the Pragma migration (WD-38790).
-  h5 {
-    text-transform: uppercase;
+  .replicator-detail-section-heading {
+    font-size: 1.5rem;
+    font-weight: $font-weight-medium;
   }
 
   .replicator-runs {
     margin-bottom: $spv--x-large;
-  }
 
-  .replicator-run {
-    border-top: $border-default;
-    padding: $spv--small 0 $spv--large;
-  }
+    .replicator-run {
+      padding: $spv--small 0 $spv--large;
 
-  .replicator-run-heading {
-    margin-bottom: 0;
-    max-width: none;
-    padding: 0;
-    text-transform: none;
-  }
+      .replicator-run-heading {
+        align-items: baseline;
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spv--x-small $sph--large;
 
-  .replicator-run-header {
-    align-items: baseline;
-    display: flex;
-    flex-wrap: wrap;
-    font-weight: normal;
-    gap: $spv--x-small $sph--large;
-  }
+        .replicator-run-heading-text {
+          font-weight: 600;
+          font-size: 1.125rem;
+        }
 
-  .replicator-run-title {
-    font-weight: $font-weight-bold;
-  }
+        .replicator-run-started {
+          margin-left: auto;
+        }
+      }
 
-  .replicator-run-started {
-    margin-left: auto;
+      .replicator-run-list {
+        margin-top: $spv--small;
+      }
+    }
   }
 }
 
